@@ -1,0 +1,6 @@
+product: jvm/app
+
+dependencies:
+  - //artifacts-mmo-client
+  - $libs.ktor.client.cio
+  - $libs.slf4j.simple: runtime-only
