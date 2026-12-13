@@ -1,0 +1,14 @@
+product: jvm/amper-plugin
+
+pluginInfo:
+  settingsClass: org.hildan.openapi.generator.Settings
+
+dependencies:
+  - org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0
+  - $libs.ktor.client.java
+  - org.slf4j:slf4j-simple:2.0.20: runtime-only
+
+settings:
+  jvm:
+    jdk:
+      version: 21

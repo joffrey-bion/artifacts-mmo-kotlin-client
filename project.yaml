@@ -1,0 +1,6 @@
+modules:
+  - artifacts-mmo-client
+  - plugins/fabrikt-openapi-generator
+
+plugins:
+  - //plugins/fabrikt-openapi-generator

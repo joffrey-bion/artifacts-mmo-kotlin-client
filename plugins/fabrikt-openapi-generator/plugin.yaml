@@ -1,0 +1,27 @@
+tasks:
+  updateSpec:
+    action: !org.hildan.openapi.generator.tasks.updateSpec
+      specFile: ${project.rootDir}/openapi/artifacts-mmo-openapi.json
+      settings: ${pluginSettings}
+
+  preProcessSpec:
+    action: !org.hildan.openapi.generator.tasks.preProcessSpec
+      specFile: ${project.rootDir}/openapi/artifacts-mmo-openapi.json
+      outputFile: ${taskOutputDir}/artifacts-mmo-openapi-preprocessed.json
+
+  generateSources:
+    action: !org.hildan.openapi.generator.tasks.generateSources
+      specFile: ${tasks.preProcessSpec.action.outputFile}
+      outputDir: ${taskOutputDir}
+      fabriktClasspath:
+        - groupId: io.fabrikt
+          artifactId: fabrikt
+          version: ${pluginSettings.fabriktVersion}
+      settings: ${pluginSettings}
+
+generated:
+  sources:
+    - directory: ${tasks.generateSources.action.outputDir}
+
+commands:
+  - updateSpec

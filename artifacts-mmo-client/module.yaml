@@ -1,0 +1,38 @@
+product:
+  type: kmp/lib
+  platforms:
+  - jvm
+  - android
+  - iosArm64
+  - iosSimulatorArm64
+  - watchosArm64
+  - watchosSimulatorArm64
+  - watchosDeviceArm64
+  - tvosArm64
+  - tvosSimulatorArm64
+  - macosArm64
+  - linuxArm64
+  - linuxX64
+  - mingwX64
+  - js
+  - wasmJs
+
+plugins:
+  fabrikt-openapi-generator:
+    enabled: true
+
+dependencies:
+  - $kotlin.serialization.json: exported
+  - $libs.bignum: exported
+  - $libs.kotlinx.datetime: exported
+  - $libs.ktor.client.core: exported
+  - $libs.ktor.client.content.negotiation
+  - $libs.ktor.serialization.kotlinx.json
+
+settings:
+  kotlin:
+    serialization:
+      enabled: true
+      version: 1.13.0
+
+
